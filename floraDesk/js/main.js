@@ -110,31 +110,52 @@ let plants = [];
     // Afficher les plantes
     displayPlants(plants);
 
+    const searchInput = document.getElementById("search-input");
+const categoryFilter = document.getElementById("category-filter");
+const sortSelect = document.getElementById("sort-select");
 
-    // Recherche des plantes
-const searchInput = document.getElementById("search-input");
 
-searchInput.addEventListener("input", () => {
+
+
+    // mettre a jour l affichage
+
+function updateDisplay(){
 
     const searchValue = searchInput.value;
+    const selectedCategory = categoryFilter.value;
+    const sortValue = sortSelect.value;
 
-    const filteredPlants = searchPlants(plants, searchValue);
+    let result = plants;
 
-    displayPlants(filteredPlants);
+    result = searchPlants(result, searchValue);
+    result = filterByCategory(result ,selectedCategory);
+    result = sortPlants(result , sortValue); 
+        displayPlants(result);
 
+}
+
+
+
+
+    // Recherche des plantes
+
+searchInput.addEventListener("input", () => {
+updateDisplay();
+   
 });
 
 // Filtrage par catégorie
-const categoryFilter = document.getElementById("category-filter");
 
 categoryFilter.addEventListener("change", () => {
 
-    const selectedCategory = categoryFilter.value;
+    updateDisplay();
+});
 
-    const filteredPlants = filterByCategory(plants, selectedCategory);
+// Trier les plantes
 
-    displayPlants(filteredPlants);
+sortSelect.addEventListener("change", () => {
 
+    updateDisplay();
 });
 
     
