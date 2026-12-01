@@ -1,5 +1,6 @@
 
 /* GENERAL */
+
 * {
     margin: 0;
     padding: 0;
@@ -8,117 +9,146 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f7f2;
-    color: #26352a;
+    background-color: #F5F1E8;
+    color: #263B2E;
 }
 
 /* HEADER */
+
 header {
     background-color: #244331;
     color: white;
-    padding: 30px 8%;
+    padding: 25px 7%;
 }
 
 header h1 {
-    font-size: 32px;
-    margin-bottom: 8px;
+    font-size: 30px;
+    margin-bottom: 5px;
 }
 
 header p {
-    color: #d6e5d9;
+    color: #D9E4D9;
+    font-size: 14px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    background-color: #F5F1E8;
+    color: #244331;
+    padding: 9px 17px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #D9E5D8;
 }
 
 /* MAIN */
+
 main {
-    width: 85%;
-    max-width: 1200px;
+    max-width: 1150px;
     margin: 35px auto;
+    padding: 0 20px;
 }
 
 section {
-    background-color: white;
+    background-color: #FFFFFF;
     padding: 25px;
     margin-bottom: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-
+    border: 1px solid #E5DED0;
 }
 
 h2 {
     color: #244331;
+    font-size: 22px;
     margin-bottom: 20px;
 }
 
 /* DASHBOARD */
+
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 18px;
 }
 
 .stat-card {
-    background-color: #edf4ee;
-    padding: 25px;
+    background-color: #F0F2E9;
+    padding: 25px 15px;
     border-radius: 10px;
-    border-left: 5px solid #4d805b;
+    text-align: center;
 }
 
 .stat-card h3 {
-    font-size: 16px;
-    color: #607366;
+    color: #61715F;
+    font-size: 14px;
     margin-bottom: 12px;
 }
 
 .stat-card p {
-    font-size: 28px;
-    font-weight: bold;
     color: #244331;
+    font-size: 30px;
+    font-weight: bold;
 }
 
-/* WEATHER */
-.weather-search {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
+/* INPUTS */
 
-#weather-result {
-    background-color: #edf4ee;
-    padding: 20px;
-    border-radius: 8px;
-}
-
-/* FORM */
-#plant-form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-/* INPUTS AND SELECTS */
 input,
 select {
     width: 100%;
     padding: 12px;
-    border: 1px solid #d4ddd5;
+    border: 1px solid #DDD8CA;
     border-radius: 7px;
+    background-color: #FCFBF8;
     font-size: 14px;
     outline: none;
-    background-color: white;
 }
 
 input:focus,
 select:focus {
-    border-color: #4d805b;
+    border-color: #66866A;
+}
+
+/* WEATHER */
+
+.weather-search {
+    display: flex;
+    gap: 12px;
+}
+
+#weather-result {
+    background-color: #F0F2E9;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* FORM */
+
+#plant-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
 }
 
 /* BUTTONS */
+
 button {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 7px;
-    background-color: #4d805b;
+    background-color: #356B47;
     color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
     font-size: 14px;
     cursor: pointer;
 }
@@ -127,15 +157,11 @@ button:hover {
     background-color: #244331;
 }
 
-#plant-form button {
+#submit-button {
     grid-column: 1 / -1;
 }
 
 /* FILTERS */
-.filters input,
-.filters select {
-    margin-bottom: 12px;
-}
 
 .filters {
     display: flex;
@@ -147,61 +173,77 @@ button:hover {
     width: 100%;
 }
 
+.filters input,
+.filters select {
+    flex: 1;
+    min-width: 160px;
+}
+
 /* PLANTS */
+
 #plants-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
 }
 
 .plant-card {
-    border: 1px solid #e0e8e1;
+    background-color: #FCFBF8;
+    border: 1px solid #E5DED0;
     border-radius: 10px;
-    overflow: hidden;
-    background-color: white;
-}
-
-.plant-card img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
+    padding: 15px;
 }
 
 .plant-card h3 {
     color: #244331;
-    margin: 15px;
+    margin-bottom: 10px;
 }
 
 .plant-card p {
-    margin: 10px 15px;
-    color: #607366;
+    color: #6B776C;
+    font-size: 14px;
+    margin-bottom: 7px;
 }
 
-.plant-card button {
-    margin: 10px 15px 15px;
+.plant-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 7px;
+    margin-top: 10px;
+}
+
+.stock-badge {
+    display: inline-block;
+    background-color: #FCE9DF;
+    color: #A8441D;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-top: 10px;
 }
 
 /* FOOTER */
+
 footer {
     background-color: #244331;
-    color: white;
+    color: #E5EBDD;
     text-align: center;
-    padding: 20px;
+    padding: 22px;
+    margin-top: 35px;
+}
+
+footer p {
+    font-size: 13px;
+    margin: 4px;
 }
 
 /* RESPONSIVE */
-@media (max-width: 768px) {
 
-    main {
-        width: 92%;
-    }
+@media (max-width: 600px) {
 
     .stats {
         grid-template-columns: 1fr;
-    }
-
-    #plants-container {
-        grid-template-columns: repeat(2, 1fr);
     }
 
     #plant-form {
@@ -211,19 +253,13 @@ footer {
     .weather-search {
         flex-direction: column;
     }
-}
 
-@media (max-width: 480px) {
-
-    #plants-container {
-        grid-template-columns: 1fr;
+    .filters {
+        flex-direction: column;
     }
 
-    header h1 {
-        font-size: 25px;
+    header {
+        padding: 25px 20px;
     }
 
-    section {
-        padding: 18px;
-    }
 }

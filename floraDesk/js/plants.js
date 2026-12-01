@@ -8,6 +8,9 @@ export async function getPlants(){
         return data.plants ;
     }catch(error){
         console.log(error);
-        return[];
+        throw error ;
     }
 }
+
+
+

@@ -1,10 +1,99 @@
 
 import { getPlants } from "./plants.js";
+import { calculateTotalValue } from "./dashboard.js";
+import { searchPlants } from "./filters.js";
 
+// Fonction pour afficher les plantes
+function displayPlants(plants) {
+
+    const container = document.getElementById("plants-container");
+
+    // Vider l'ancien affichage
+    container.replaceChildren();
+
+    // Vérifier si la liste est vide
+    if (plants.length === 0) {
+        const message = document.createElement("p");
+        message.textContent = "Aucune plante dans l'inventaire";
+        container.append(message);
+        return;
+    }
+
+    plants.forEach((plant) => {
+
+        const plantCard = document.createElement("div");
+        plantCard.className = "plant-card";
+
+        // Ajouter l'id
+        plantCard.dataset.id = plant.id;
+
+        const name = document.createElement("h3");
+        name.textContent = plant.name;
+        plantCard.append(name);
+
+        const scientificName = document.createElement("p");
+        scientificName.textContent = plant.scientificName;
+        plantCard.append(scientificName);
+
+        const category = document.createElement("p");
+        category.textContent = plant.category;
+        plantCard.append(category);
+
+        const exposition = document.createElement("p");
+        exposition.textContent = plant.exposition;
+        plantCard.append(exposition);
+
+        const watering = document.createElement("p");
+        watering.textContent = plant.watering;
+        plantCard.append(watering);
+
+        const quantity = document.createElement("p");
+        quantity.textContent = plant.quantity;
+        plantCard.append(quantity);
+
+        const price = document.createElement("p");
+        price.textContent = plant.price + " DH";
+        plantCard.append(price);
+
+        const image = document.createElement("img");
+
+        if (plant.image) {
+            image.src = plant.image;
+        } else {
+            image.src = "https://placehold.co/300x200?text=Plante";
+        }
+
+        image.alt = plant.name;
+        plantCard.append(image);
+
+        if (plant.quantity <= 5) {
+            const badge = document.createElement("span");
+            badge.textContent = "Stock critique";
+            badge.className = "stock-badge";
+            plantCard.append(badge);
+        }
+
+        container.append(plantCard);
+
+    });
+}
+
+
+// Fonction principale
 async function initApp() {
 
-    const plants = await getPlants();
+let plants = [];
 
+    try {
+        plants = await getPlants();
+    } catch (error) {
+
+        const container = document.getElementById("plants-container");
+
+        container.textContent = "Erreur : impossible de charger les plantes.";
+
+        return;
+    }
     // Afficher le nombre de plantes
     const total = document.getElementById("total-plants");
     total.textContent = plants.length;
@@ -18,62 +107,31 @@ async function initApp() {
     const quantityElement = document.getElementById("total-quantity");
     quantityElement.textContent = totalQuantity;
 
-    const container  = document.getElementById("plants-container");
-    
-    plants.forEach((plant) => {
-
-    const plantCard =document.createElement("div");
-    plantCard.className = "plant-card";
-
-   
-    const name =document.createElement("h3");
-    name.textContent = plant.name;
-    plantCard.append(name);
+    // Afficher les plantes
+    displayPlants(plants);
 
 
-    
+    // Recherche des plantes
+const searchInput = document.getElementById("search-input");
 
-    const scientificName = document.createElement("p");
-    scientificName.textContent = plant.scientificName ;
-    plantCard.append(scientificName);
-    
+searchInput.addEventListener("input", () => {
 
-    const category = document.createElement("p");
-    category.textContent = plant.category ;
-    plantCard.append(category) ;
+    const searchValue = searchInput.value;
 
-    const exposition = document.createElement("p");
-    exposition.textContent = plant.exposition ;
-    plantCard.append(exposition);
+    const filteredPlants = searchPlants(plants, searchValue);
 
-    const watering =document.createElement("p");
-    watering.textContent = plant.watering ;
-    plantCard.append(watering);
-
-    const quantity = document.createElement("p");
-    quantity.textContent = plant.quantity ;
-    plantCard.append(quantity);
-
-    const price = document.createElement("p");
-    price.textContent = plant.price ;
-    plantCard.append(price);
-
-    const image =document.createElement("img"); 
-    image.src = plant.image ; 
-    image.alt = plant.name ; 
-    plantCard.append(image);
-
-    if (plant.quantity <= 5) {
-        const badge = document.createElement("span");
-        badge.textContent = "Stock critique";
-        badge.className = "stock-badge";
-        plantCard.append(badge);
-    }
-
-    container.append(plantCard);
+    displayPlants(filteredPlants);
 
 });
 
+    
+
+    // Calculer la valeur totale
+    const totalValue = calculateTotalValue(plants);
+
+    // Afficher la valeur totale
+    const valueElement = document.getElementById("total-value");
+    valueElement.textContent = totalValue + " DH";
 
 }
 

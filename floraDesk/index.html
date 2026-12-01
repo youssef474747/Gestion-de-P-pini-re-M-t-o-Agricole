@@ -11,9 +11,16 @@
 
 <body>
 
+    <!-- HEADER -->
     <header>
-        <h1>🌱 FloraDesk</h1>
+        <h1>🌿 FloraDesk</h1>
         <p>Gestion de pépinière et météo agricole</p>
+
+        <nav>
+            <a href="#total-plants">Dashboard</a>
+            <a href="#plant-form">Ajouter une plante</a>
+            <a href="#plants-container">Inventaire</a>
+        </nav>
     </header>
 
     <main>
@@ -23,26 +30,28 @@
             <h2>Tableau de bord</h2>
 
             <div class="stats">
+
                 <div class="stat-card">
-                    <h3>Références</h3>
+                    <h3>🌱 Références</h3>
                     <p id="total-plants">0</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>Quantité totale</h3>
+                    <h3>📦 Quantité totale</h3>
                     <p id="total-quantity">0</p>
                 </div>
 
                 <div class="stat-card">
-                    <h3>Valeur du stock</h3>
+                    <h3>💰 Valeur du stock</h3>
                     <p id="total-value">0 DH</p>
                 </div>
+
             </div>
         </section>
 
         <!-- Weather -->
         <section class="weather">
-            <h2>Météo agricole</h2>
+            <h2>☀️ Météo agricole</h2>
 
             <div class="weather-search">
                 <input type="text" id="city-input" placeholder="Entrez une ville">
@@ -56,7 +65,7 @@
 
         <!-- Plant Form -->
         <section class="plant-form-section">
-            <h2>Gestion des plantes</h2>
+            <h2>🌿 Gestion des plantes</h2>
 
             <form id="plant-form">
 
@@ -76,14 +85,14 @@
 
                 <input type="text" id="image" placeholder="URL de l'image">
 
-                <button type="submit" id="submit-button">Ajouter la plante</button>
+                <button type="submit" id="submit-button">+ Ajouter la plante</button>
 
             </form>
         </section>
 
         <!-- Search and Filters -->
         <section class="filters">
-            <h2>Inventaire des plantes</h2>
+            <h2>🔎 Inventaire des plantes</h2>
 
             <input type="text" id="search-input" placeholder="Rechercher une plante...">
 
@@ -111,9 +120,10 @@
 
     <footer>
         <p>© 2026 FloraDesk - Gestion de Pépinière</p>
+        <p>La nature au cœur de votre gestion 🌱</p>
     </footer>
+
     <script type="module" src="./js/main.js"></script>
 
 </body>
-
 </html>
