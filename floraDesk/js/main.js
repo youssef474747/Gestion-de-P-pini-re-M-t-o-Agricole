@@ -1,7 +1,7 @@
 
 import { getPlants } from "./plants.js";
 import { calculateTotalValue } from "./dashboard.js";
-import { searchPlants } from "./filters.js";
+import {searchPlants,filterByCategory,sortPlants} from "./filters.js";
 
 // Fonction pour afficher les plantes
 function displayPlants(plants) {
@@ -119,6 +119,19 @@ searchInput.addEventListener("input", () => {
     const searchValue = searchInput.value;
 
     const filteredPlants = searchPlants(plants, searchValue);
+
+    displayPlants(filteredPlants);
+
+});
+
+// Filtrage par catégorie
+const categoryFilter = document.getElementById("category-filter");
+
+categoryFilter.addEventListener("change", () => {
+
+    const selectedCategory = categoryFilter.value;
+
+    const filteredPlants = filterByCategory(plants, selectedCategory);
 
     displayPlants(filteredPlants);
 
