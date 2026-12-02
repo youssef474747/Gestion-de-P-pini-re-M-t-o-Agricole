@@ -1,8 +1,9 @@
 
-import { getPlants } from "./plants.js";
+import { getPlants, savePlants, getSavedPlants } from "./plants.js";
 import { calculateTotalValue } from "./dashboard.js";
 import {searchPlants,filterByCategory,sortPlants} from "./filters.js";
 import { getCityCoordinates, getWeather } from "./weather.js";
+import { validateName , validateScientificName ,validateQuantity ,validatePrice ,validateExposition ,validateCategory ,validateWatering }from "./validation.js" ;
 
 // Fonction pour afficher les plantes
 function displayPlants(plants) {
@@ -85,8 +86,92 @@ async function initApp() {
 const cityInput = document.getElementById("city-input");
 const weatherButton = document.getElementById("weather-button");
 const weatherResult = document.getElementById("weather-result");
-
 let plants = [];
+const plantForm = document.getElementById("plant-form");
+plantForm.addEventListener("submit",(event) =>{
+    event.preventDefault();
+
+//     const message = document.getElementById("form-message");
+// message.textContent = "";
+
+    const message = document.getElementById("form-message");
+    message.textContent ="";
+    const name = document.getElementById("plant-name").value.trim();
+    const scientificName =document.getElementById("scientific-name").value.trim();
+    const category =document.getElementById("category").value.trim();
+    const exposition =document.getElementById("exposition").value.trim();
+    const watering = document.getElementById("watering").value.trim();
+    const quantity =document.getElementById("quantity").value ;
+    const price = document.getElementById("price").value ;
+    const image = document.getElementById("image").value.trim();
+
+    if(!validateName(name)){
+        message.textContent ="nom invalide";
+        message.style.color = "red"
+        return ;
+    }
+    if(!validateScientificName(scientificName)){
+        message.textContent ="scientificName incalide";
+        message.style.color ="red";
+        return;
+    }
+    if(!validateCategory(category)){
+        message.textContent ="category invalide";
+        message.style.color ="red";
+        return;
+    }
+    if(!validateExposition(exposition)){
+        message.textContent = "exposition invalide";
+        message.style.color ="red";
+        return;
+    }
+    if(!validateWatering(watering)){
+        message.textContent = "Watering invalide";
+        message.style.color = "red"
+        return ;
+    }
+    if(!validateQuantity(quantity)){
+        message.textContent = "Quantity invalide ";
+        message.style.color = "red";
+        return;
+    }
+    if(!validatePrice(price)){
+        message.textContent = "Price invalide";
+        message.style.color ="red"
+        return;
+    }
+
+    const newPlant ={
+        name : name ,
+        scientificName : scientificName ,
+        category : category,
+        exposition : exposition,
+        watering :watering,
+        quantity  : Number(quantity),
+        price : Number(price) ,
+        image : image ,
+    }
+    plants.push(newPlant);
+
+savePlants(plants);
+
+displayPlants(plants);
+
+document.getElementById("total-plants").textContent = plants.length;
+
+const totalQuantity = plants.reduce((total, plant) => {
+    return total + plant.quantity;
+}, 0);
+
+document.getElementById("total-quantity").textContent = totalQuantity;
+
+const totalValue = calculateTotalValue(plants);
+
+document.getElementById("total-value").textContent = totalValue + " DH";
+
+});
+
+
 
 weatherButton.addEventListener("click", async () => {
 
@@ -108,17 +193,19 @@ weatherButton.addEventListener("click", async () => {
     }
 
 });
+try {
+    plants = await getSavedPlants();
 
-    try {
+    if (plants.length === 0) {
         plants = await getPlants();
-    } catch (error) {
-
-        const container = document.getElementById("plants-container");
-
-        container.textContent = "Erreur : impossible de charger les plantes.";
-
-        return;
+        savePlants(plants);
     }
+
+} catch (error) {
+    const container = document.getElementById("plants-container");
+    container.textContent = "Erreur : impossible de charger les plantes.";
+    return;
+}
     // Afficher le nombre de plantes
     const total = document.getElementById("total-plants");
     total.textContent = plants.length;
