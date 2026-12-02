@@ -1,5 +1,25 @@
 
-/* GENERAL */
+/* ==============================
+   1. VARIABLES
+============================== */
+
+:root {
+    --primary: #244331;
+    --primary-light: #376b4d;
+    --secondary: #A8441D;
+    --background: #F8F1E7;
+    --white: #ffffff;
+    --text: #2C1B13;
+    --text-light: #6b756e;
+    --border: #e2dfd5;
+    --card-bg: #ffffff;
+    --success-bg: #e7f1e8;
+    --danger-bg: #fbe9df;
+}
+
+/* ==============================
+   2. GENERAL
+============================== */
 
 * {
     margin: 0;
@@ -9,72 +29,87 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #F5F1E8;
-    color: #263B2E;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
 }
 
-/* HEADER */
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+h1, h2, h3 {
+    color: var(--primary);
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 25px;
+}
+
+/* ==============================
+   3. HEADER
+============================== */
 
 header {
-    background-color: #244331;
-    color: white;
-    padding: 25px 7%;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 30px 7%;
 }
 
 header h1 {
-    font-size: 30px;
+    color: var(--white);
+    font-size: 32px;
     margin-bottom: 5px;
 }
 
 header p {
-    color: #D9E4D9;
-    font-size: 14px;
+    color: #e6e6dc;
+    margin-bottom: 20px;
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 22px;
 }
 
 nav a {
     text-decoration: none;
-    background-color: #F5F1E8;
-    color: #244331;
-    padding: 9px 17px;
-    border-radius: 20px;
-    font-size: 13px;
+    background-color: var(--background);
+    color: var(--primary);
+    padding: 9px 18px;
+    border-radius: 25px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 nav a:hover {
-    background-color: #D9E5D8;
+    background-color: #d6a16e;
+    color: var(--white);
 }
 
-/* MAIN */
+/* ==============================
+   4. SECTIONS
+============================== */
 
-main {
-    max-width: 1150px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-section {
-    background-color: #FFFFFF;
+.dashboard,
+.weather,
+.plant-form-section,
+.filters,
+.plants-section {
+    background-color: var(--white);
     padding: 25px;
     margin-bottom: 25px;
-    border-radius: 12px;
-    border: 1px solid #E5DED0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
-h2 {
-    color: #244331;
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-/* DASHBOARD */
+/* ==============================
+   5. DASHBOARD
+============================== */
 
 .stats {
     display: grid;
@@ -83,170 +118,249 @@ h2 {
 }
 
 .stat-card {
-    background-color: #F0F2E9;
+    background-color: #f1f3e9;
     padding: 25px 15px;
-    border-radius: 10px;
+    border-radius: 12px;
     text-align: center;
 }
 
 .stat-card h3 {
-    color: #61715F;
-    font-size: 14px;
-    margin-bottom: 12px;
+    font-size: 16px;
+    color: var(--text-light);
+    margin-bottom: 8px;
 }
 
 .stat-card p {
-    color: #244331;
+    color: var(--primary);
     font-size: 30px;
     font-weight: bold;
 }
 
-/* INPUTS */
-
-input,
-select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #DDD8CA;
-    border-radius: 7px;
-    background-color: #FCFBF8;
-    font-size: 14px;
-    outline: none;
-}
-
-input:focus,
-select:focus {
-    border-color: #66866A;
-}
-
-/* WEATHER */
+/* ==============================
+   6. WEATHER
+============================== */
 
 .weather-search {
     display: flex;
     gap: 12px;
 }
 
-#weather-result {
-    background-color: #F0F2E9;
-    padding: 16px;
-    border-radius: 8px;
-    margin-top: 15px;
+.weather-search input {
+    flex: 1;
 }
 
-/* FORM */
+#weather-result {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f1f3e9;
+    border-radius: 10px;
+}
+
+/* ==============================
+   7. FORM
+============================== */
 
 #plant-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
 
-/* BUTTONS */
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 2px rgba(55, 107, 77, 0.12);
+}
+
+.error-message {
+    color: red;
+    font-size: 13px;
+    margin: 0 0 5px;
+}
+
+/* ==============================
+   8. BUTTONS
+============================== */
 
 button {
-    background-color: #356B47;
-    color: white;
     border: none;
-    padding: 12px 20px;
-    border-radius: 7px;
-    font-size: 14px;
+    border-radius: 8px;
+    padding: 11px 18px;
+    background-color: var(--primary-light);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
-    background-color: #244331;
+    background-color: var(--primary);
+    transform: translateY(-2px);
 }
 
 #submit-button {
-    grid-column: 1 / -1;
+    margin-top: 10px;
 }
 
-/* FILTERS */
+/* ==============================
+   9. SEARCH AND FILTERS
+============================== */
 
 .filters {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 12px;
 }
 
 .filters h2 {
-    width: 100%;
+    margin-bottom: 5px;
 }
 
-.filters input,
-.filters select {
-    flex: 1;
-    min-width: 160px;
-}
-
-/* PLANTS */
+/* ==============================
+   10. PLANTS CONTAINER
+============================== */
 
 #plants-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
 }
+
+/* ==============================
+   11. PLANT CARD
+============================== */
 
 .plant-card {
-    background-color: #FCFBF8;
-    border: 1px solid #E5DED0;
-    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
     padding: 15px;
+    background-color:  #f3f5ed;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
 }
 
-.plant-card h3 {
-    color: #244331;
-    margin-bottom: 10px;
-}
-
-.plant-card p {
-    color: #6B776C;
-    font-size: 14px;
-    margin-bottom: 7px;
+.plant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
 .plant-card img {
     width: 100%;
-    height: 165px;
+    height: 180px;
     object-fit: cover;
-    border-radius: 7px;
-    margin-top: 10px;
+    border-radius: 8px;
+    margin-bottom: 5px;
 }
+
+.plant-card h3 {
+    font-size: 19px;
+    margin: 0;
+    color: var(--primary);
+}
+
+.plant-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ==============================
+   12. STOCK BADGE
+============================== */
 
 .stock-badge {
     display: inline-block;
-    background-color: #FCE9DF;
-    color: #A8441D;
-    padding: 6px 10px;
-    border-radius: 5px;
+    width: fit-content;
+    padding: 5px 10px;
+    margin-top: 7px;
+    border-radius: 6px;
+    background-color: var(--danger-bg);
+    color: var(--secondary);
     font-size: 12px;
-    margin-top: 10px;
+    font-weight: bold;
 }
 
-/* FOOTER */
+/* ==============================
+   13. FOOTER
+============================== */
 
 footer {
-    background-color: #244331;
-    color: #E5EBDD;
+    background-color: var(--primary);
+    color: var(--white);
     text-align: center;
-    padding: 22px;
+    padding: 25px 15px;
     margin-top: 35px;
 }
 
 footer p {
-    font-size: 13px;
-    margin: 4px;
+    margin: 5px;
+    color: #e6e6dc;
 }
 
-/* RESPONSIVE */
+/* ==============================
+   14. TABLET
+============================== */
+
+@media (max-width: 900px) {
+
+    #plants-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==============================
+   15. MOBILE
+============================== */
 
 @media (max-width: 600px) {
 
-    .stats {
+    main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    header {
+        padding: 25px 5%;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .dashboard,
+    .weather,
+    .plant-form-section,
+    .filters,
+    .plants-section {
+        padding: 17px;
+    }
+
+    #plants-container {
         grid-template-columns: 1fr;
     }
 
-    #plant-form {
+    .stats {
         grid-template-columns: 1fr;
     }
 
@@ -254,12 +368,12 @@ footer p {
         flex-direction: column;
     }
 
-    .filters {
-        flex-direction: column;
+    nav {
+        gap: 8px;
     }
 
-    header {
-        padding: 25px 20px;
+    nav a {
+        padding: 8px 12px;
+        font-size: 13px;
     }
-
 }

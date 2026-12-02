@@ -12,16 +12,3 @@ export async function getPlants(){
     }
 }
 
-export function savePlants(plants) {
-    localStorage.setItem("flora-plants", JSON.stringify(plants));
-}
-
-export function getSavedPlants() {
-    const savedPlants = localStorage.getItem("flora-plants");
-
-    if (savedPlants) {
-        return JSON.parse(savedPlants);
-    }
-
-    return [];
-}

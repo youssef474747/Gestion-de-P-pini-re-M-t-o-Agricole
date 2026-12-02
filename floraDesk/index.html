@@ -77,20 +77,28 @@
             <form id="plant-form">
 
                 <input type="text" id="plant-name" placeholder="Nom commun" required>
+                <p id="plant-name-message" class="error-message"></p>
 
                 <input type="text" id="scientific-name" placeholder="Nom scientifique" required>
+                <p id="scientific-name-message" class="error-message"></p>
 
                 <input type="text" id="category" placeholder="Catégorie" required>
+                <p id="category-message" class="error-message"></p>
 
                 <input type="text" id="exposition" placeholder="Exposition" required>
+                <p id="exposition-message" class="error-message"></p>
 
                 <input type="text" id="watering" placeholder="Arrosage" required>
+                <p id="watering-message" class="error-message"></p>
 
                 <input type="number" id="quantity" placeholder="Quantité" min="0" required>
+                <p id="quantity-message" class="error-message"></p>
 
                 <input type="number" id="price" placeholder="Prix en DH" min="0" step="0.01" required>
+                <p id="price-message" class="error-message"></p>
 
                 <input type="text" id="image" placeholder="URL de l'image">
+                
 
                 <button type="submit" id="submit-button">
                     + Ajouter la plante

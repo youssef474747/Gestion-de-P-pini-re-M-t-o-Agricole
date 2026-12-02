@@ -1,12 +1,12 @@
-
-import { getPlants, savePlants, getSavedPlants } from "./plants.js";
+import { getPlants  } from "./plants.js";
 import { calculateTotalValue } from "./dashboard.js";
 import {searchPlants,filterByCategory,sortPlants} from "./filters.js";
 import { getCityCoordinates, getWeather } from "./weather.js";
 import { validateName , validateScientificName ,validateQuantity ,validatePrice ,validateExposition ,validateCategory ,validateWatering }from "./validation.js" ;
-
+let plants = [];
 // Fonction pour afficher les plantes
 function displayPlants(plants) {
+    
 
     const container = document.getElementById("plants-container");
 
@@ -28,6 +28,19 @@ function displayPlants(plants) {
 
         // Ajouter l'id
         plantCard.dataset.id = plant.id;
+
+        const image = document.createElement("img");
+
+        if (plant.image) {
+            image.src = plant.image;
+        } else {
+            image.src = "https://placehold.co/300x200?text=Plante";
+        }
+
+        image.alt = plant.name;
+        plantCard.append(image);
+
+
 
         const name = document.createElement("h3");
         name.textContent = plant.name;
@@ -57,17 +70,7 @@ function displayPlants(plants) {
         price.textContent = plant.price + " DH";
         plantCard.append(price);
 
-        const image = document.createElement("img");
-
-        if (plant.image) {
-            image.src = plant.image;
-        } else {
-            image.src = "https://placehold.co/300x200?text=Plante";
-        }
-
-        image.alt = plant.name;
-        plantCard.append(image);
-
+        
         if (plant.quantity <= 5) {
             const badge = document.createElement("span");
             badge.textContent = "Stock critique";
@@ -75,10 +78,38 @@ function displayPlants(plants) {
             plantCard.append(badge);
         }
 
-        container.append(plantCard);
+        const suprimerButton =document.createElement("button");
+        suprimerButton.textContent ="Suprimer"
+        plantCard.append(suprimerButton);
+
+        suprimerButton.addEventListener("click", () => {
+            deletePlant(plant.id);
+                 
+           });
+            container.append(plantCard);
 
     });
 }
+
+function deletePlant(id){
+    plants =plants.filter((item) => {
+        return item.id !== id ;
+    });
+        displayPlants(plants);
+
+    document.getElementById("total-plants").textContent = plants.length;
+
+    const totalQuantity = plants.reduce((total, plant) => {
+        return total + plant.quantity;
+    }, 0);
+
+    document.getElementById("total-quantity").textContent = totalQuantity;
+
+    const totalValue = calculateTotalValue(plants);
+
+    document.getElementById("total-value").textContent = totalValue + " DH";
+}
+
 
 
 // Fonction principale
@@ -86,7 +117,9 @@ async function initApp() {
 const cityInput = document.getElementById("city-input");
 const weatherButton = document.getElementById("weather-button");
 const weatherResult = document.getElementById("weather-result");
-let plants = [];
+
+
+
 const plantForm = document.getElementById("plant-form");
 plantForm.addEventListener("submit",(event) =>{
     event.preventDefault();
@@ -142,6 +175,7 @@ plantForm.addEventListener("submit",(event) =>{
     }
 
     const newPlant ={
+        id: Date.now(),
         name : name ,
         scientificName : scientificName ,
         category : category,
@@ -153,7 +187,6 @@ plantForm.addEventListener("submit",(event) =>{
     }
     plants.push(newPlant);
 
-savePlants(plants);
 
 displayPlants(plants);
 
@@ -194,18 +227,14 @@ weatherButton.addEventListener("click", async () => {
 
 });
 try {
-    plants = await getSavedPlants();
-
-    if (plants.length === 0) {
-        plants = await getPlants();
-        savePlants(plants);
-    }
+    plants = await getPlants();
 
 } catch (error) {
     const container = document.getElementById("plants-container");
     container.textContent = "Erreur : impossible de charger les plantes.";
     return;
 }
+
     // Afficher le nombre de plantes
     const total = document.getElementById("total-plants");
     total.textContent = plants.length;
@@ -236,7 +265,6 @@ function updateDisplay(){
     const sortValue = sortSelect.value;
 
     let result = plants;
-
     result = searchPlants(result, searchValue);
     result = filterByCategory(result ,selectedCategory);
     result = sortPlants(result , sortValue); 
