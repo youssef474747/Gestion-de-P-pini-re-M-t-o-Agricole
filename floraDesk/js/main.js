@@ -137,7 +137,7 @@ plantForm.addEventListener("submit",(event) =>{
     }
     if(!validatePrice(price)){
         message.textContent = "Price invalide";
-        message.style.color ="red"
+        message.style.color ="red";
         return;
     }
 
@@ -165,7 +165,7 @@ const totalQuantity = plants.reduce((total, plant) => {
 
 document.getElementById("total-quantity").textContent = totalQuantity;
 
-const totalValue = calculateTotalValue(plants);
+const totalValue = calculateTotalValue(plants);    
 
 document.getElementById("total-value").textContent = totalValue + " DH";
 
