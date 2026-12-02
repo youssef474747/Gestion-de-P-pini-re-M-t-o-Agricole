@@ -2,6 +2,7 @@
 import { getPlants } from "./plants.js";
 import { calculateTotalValue } from "./dashboard.js";
 import {searchPlants,filterByCategory,sortPlants} from "./filters.js";
+import { getCityCoordinates, getWeather } from "./weather.js";
 
 // Fonction pour afficher les plantes
 function displayPlants(plants) {
@@ -81,8 +82,32 @@ function displayPlants(plants) {
 
 // Fonction principale
 async function initApp() {
+const cityInput = document.getElementById("city-input");
+const weatherButton = document.getElementById("weather-button");
+const weatherResult = document.getElementById("weather-result");
 
 let plants = [];
+
+weatherButton.addEventListener("click", async () => {
+
+    const city = cityInput.value;
+
+    try {
+
+        const coordinates = await getCityCoordinates(city);
+
+        if(!coordinates.results || coordinates.results.length === 0){
+            throw new Error("ville intouvable !")
+            
+        }
+
+    } catch (error) {
+
+        console.log(error.message);
+
+    }
+
+});
 
     try {
         plants = await getPlants();
@@ -115,8 +140,6 @@ const categoryFilter = document.getElementById("category-filter");
 const sortSelect = document.getElementById("sort-select");
 
 
-
-
     // mettre a jour l affichage
 
 function updateDisplay(){
@@ -133,9 +156,6 @@ function updateDisplay(){
         displayPlants(result);
 
 }
-
-
-
 
     // Recherche des plantes
 
@@ -158,7 +178,6 @@ sortSelect.addEventListener("change", () => {
     updateDisplay();
 });
 
-    
 
     // Calculer la valeur totale
     const totalValue = calculateTotalValue(plants);
@@ -170,3 +189,42 @@ sortSelect.addEventListener("change", () => {
 }
 
 initApp();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//     const coordinates = await getCityCoordinates(city);
+
+// if (!coordinates.results || coordinates.results.length === 0) {
+//     throw new Error("Ville introuvable");
+// }
+
+// const latitude = coordinates.results[0].latitude;
+// const longitude = coordinates.results[0].longitude;
+
+// console.log(latitude);
+// console.log(longitude);
