@@ -104,6 +104,7 @@ function displayPlants(plants) {
             document.getElementById("image").value = plant.image;
 
             editingId = plant.id ;
+            document.getElementById("submit-button").textContent ="Enregistrer les modification" 
 
            });
 
@@ -129,6 +130,7 @@ function deletePlant(id){
     const totalValue = calculateTotalValue(plants);
 
     document.getElementById("total-value").textContent = totalValue + " DH";
+   
 }
 
 
@@ -204,7 +206,21 @@ plantForm.addEventListener("submit",(event) =>{
         price : Number(price) ,
         image : image ,
     }
-    plants.push(newPlant);
+
+    if(editingId !== null){
+        const plantIndex = plants.findIndex((plant)=>{
+            return plant.id === editingId ;
+        });
+        newPlant.id =editingId ; 
+        plants[plantIndex] = newPlant ;
+        editingId = null ;
+       
+    }else{
+        plants.push(newPlant);
+    }
+
+
+    
 
 
 displayPlants(plants);
@@ -220,6 +236,8 @@ document.getElementById("total-quantity").textContent = totalQuantity;
 const totalValue = calculateTotalValue(plants);    
 
 document.getElementById("total-value").textContent = totalValue + " DH";
+document.getElementById("submit-button").textContent = "Ajouter";
+plantForm.reset();
 
 });
 
