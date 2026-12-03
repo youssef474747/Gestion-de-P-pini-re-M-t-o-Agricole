@@ -4,6 +4,7 @@ import {searchPlants,filterByCategory,sortPlants} from "./filters.js";
 import { getCityCoordinates, getWeather } from "./weather.js";
 import { validateName , validateScientificName ,validateQuantity ,validatePrice ,validateExposition ,validateCategory ,validateWatering }from "./validation.js" ;
 let plants = [];
+let editingId = null;
 // Fonction pour afficher les plantes
 function displayPlants(plants) {
     
@@ -86,6 +87,26 @@ function displayPlants(plants) {
             deletePlant(plant.id);
                  
            });
+
+           const modifierButton = document.createElement("button");
+           modifierButton.textContent ="Modifier";
+           plantCard.append(modifierButton);
+
+           modifierButton.addEventListener("click", () => {
+
+            document.getElementById("plant-name").value = plant.name;
+            document.getElementById("scientific-name").value = plant.scientificName;
+            document.getElementById("category").value = plant.category;
+            document.getElementById("exposition").value = plant.exposition;
+            document.getElementById("watering").value = plant.watering;
+            document.getElementById("quantity").value = plant.quantity;
+            document.getElementById("price").value = plant.price;
+            document.getElementById("image").value = plant.image;
+
+            editingId = plant.id ;
+
+           });
+
             container.append(plantCard);
 
     });
@@ -111,7 +132,6 @@ function deletePlant(id){
 }
 
 
-
 // Fonction principale
 async function initApp() {
 const cityInput = document.getElementById("city-input");
@@ -124,11 +144,10 @@ const plantForm = document.getElementById("plant-form");
 plantForm.addEventListener("submit",(event) =>{
     event.preventDefault();
 
-//     const message = document.getElementById("form-message");
-// message.textContent = "";
 
     const message = document.getElementById("form-message");
     message.textContent ="";
+
     const name = document.getElementById("plant-name").value.trim();
     const scientificName =document.getElementById("scientific-name").value.trim();
     const category =document.getElementById("category").value.trim();
