@@ -175,7 +175,7 @@ plantForm.addEventListener("submit",(event) =>{
         return;
     }
     if(!validateExposition(exposition)){
-        message.textContent = "exposition invalide";
+        errors.exposition = "exposition invalide";
         message.style.color ="red";
         return;
     }
@@ -247,20 +247,9 @@ weatherButton.addEventListener("click", async () => {
 
     const city = cityInput.value;
 
-    try {
 
-        const coordinates = await getCityCoordinates(city);
 
-        if(!coordinates.results || coordinates.results.length === 0){
-            throw new Error("ville intouvable !")
-            
-        }
 
-    } catch (error) {
-
-        console.log(error.message);
-
-    }
 
 });
 try {
