@@ -84,7 +84,11 @@ function displayPlants(plants) {
         plantCard.append(suprimerButton);
 
         suprimerButton.addEventListener("click", () => {
-            deletePlant(plant.id);
+            const comfirmation = confirm("voulez-vous vraiment suprimer cette plante ?")
+            if(comfirmation){
+                deletePlant(plant.id);
+            }
+            
                  
            });
 
@@ -260,8 +264,10 @@ weatherButton.addEventListener("click", async () => {
         const temperature = weather.current.temperature_2m;
         const humidity = weather.current.relative_humidity_2m;
         const wind = weather.current.wind_speed_10m;
-        
+        const precipitation = weather.current.precipitation;
+
         weatherResult.replaceChildren();
+        
 
         const cityName =document.createElement("h3");
         cityName.textContent = coordinates.results[0].name
@@ -278,12 +284,25 @@ weatherButton.addEventListener("click", async () => {
         const ventElement =document.createElement("p");
         ventElement.textContent = "La vitesse de vente : " + wind + " km/h";
         weatherResult.append(ventElement);
+
+        const precipitationElement =document.createElement("p");
+        precipitationElement.textContent = "precipitation :"+ precipitation ;
+        weatherResult.append(precipitationElement);
+
+        const advice =document.createElement("p");
+        if(precipitation > 0){
+            advice.textContent ="Les précipitations sont en cours. Réduisez l'arrosage des plantes extérieures."
+        }else if(temperature >= 30){
+            advice.textContent = "Forte chaleur ! Surveillez l'humidité du sol et veillez à bien hydrater vos plantes.";
+        }else{
+            advice.textContent ="Conditions normales. Vérifiez l'humidité du sol avant d'arroser vos plantes.";
+        }
+        weatherResult.append(advice);
+
      }catch(error){
         weatherResult.textContent = error.message;
         return ;
      }
-
-
 
 });
 
