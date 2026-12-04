@@ -111,7 +111,7 @@ function displayPlants(plants) {
             container.append(plantCard);
 
     });
-}
+} 
 
 function deletePlant(id){
     plants =plants.filter((item) => {
@@ -175,7 +175,7 @@ plantForm.addEventListener("submit",(event) =>{
         return;
     }
     if(!validateExposition(exposition)){
-        errors.exposition = "exposition invalide";
+        message.textContent = "exposition invalide";
         message.style.color ="red";
         return;
     }
@@ -219,10 +219,6 @@ plantForm.addEventListener("submit",(event) =>{
         plants.push(newPlant);
     }
 
-
-    
-
-
 displayPlants(plants);
 
 document.getElementById("total-plants").textContent = plants.length;
@@ -245,13 +241,53 @@ plantForm.reset();
 
 weatherButton.addEventListener("click", async () => {
 
-    const city = cityInput.value;
+    const city = cityInput.value.trim();
+    if(city === ""){
+        weatherResult.textContent ="veuillez entrer une ville" ;
+        return;
+    }
+     weatherResult.textContent ="chargement de la méteo...";
 
+     try{
+        const coordinates = await getCityCoordinates(city)
+        if(!coordinates.results || coordinates.results.length === 0){
+            throw new Error("ville introuvable");
+        }
+        const latitude = coordinates.results[0].latitude ;
+        const longitude = coordinates.results[0].longitude ;
+        const weather = await getWeather(latitude , longitude);
 
+        const temperature = weather.current.temperature_2m;
+        const humidity = weather.current.relative_humidity_2m;
+        const wind = weather.current.wind_speed_10m;
+        
+        weatherResult.replaceChildren();
+
+        const cityName =document.createElement("h3");
+        cityName.textContent = coordinates.results[0].name
+        weatherResult.append(cityName);
+
+        const temperatureElement =document.createElement("p");
+        temperatureElement.textContent = "Temperature : " +temperature + " c°";
+        weatherResult.append(temperatureElement);
+
+        const humidityElement =document.createElement("p");
+        humidityElement.textContent = "Humidity : "+ humidity + " %";
+        weatherResult.append(humidityElement);
+
+        const ventElement =document.createElement("p");
+        ventElement.textContent = "La vitesse de vente : " + wind + " km/h";
+        weatherResult.append(ventElement);
+     }catch(error){
+        weatherResult.textContent = error.message;
+        return ;
+     }
 
 
 
 });
+
+
 try {
     plants = await getPlants();
 
