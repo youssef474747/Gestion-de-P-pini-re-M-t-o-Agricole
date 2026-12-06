@@ -46,8 +46,7 @@ export function sortPlants(plants, sortValue) {
 
     else if (sortValue === "price-asc") {
         sortedPlants.sort((a, b) => {
-            return a.price - b.price;
-        });
+            return a.price - b.price; });
     }
 
     else if (sortValue === "price-desc") {
